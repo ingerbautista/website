@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Letter for Crush 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #f0e6f6;
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+      font-family: "Dancing Script", cursive;
+    }
+
+    .envlope-wrapper {
+      height: 600px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #envelope {
+      position: relative;
+      width: 500px;
+      height: 400px;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      background-color: #d9534f;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .front {
+      position: absolute;
+      width: 0;
+      height: 0;
+      z-index: 3;
+    }
+
+    .flap {
+      border-left: 250px solid transparent;
+      border-right: 250px solid transparent;
+      border-bottom: 150px solid transparent;
+      border-top: 200px solid #d9534f;
+      transform-origin: top;
+      pointer-events: none;
+    }
+
+    .pocket {
+      border-left: 250px solid #f5a3a2;
+      border-right: 250px solid #f5a3a2;
+      border-bottom: 180px solid #ff6f61;
+      border-top: 180px solid transparent;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+
+    .letter {
+      position: relative;
+      background-color: #fff;
+      width: 85%;
+      height: 300px;
+      margin: auto;
+      top: 5%;
+      border-radius: 8px;
+      box-shadow: 0 2px 26px rgba(0, 0, 0, 0.12);
+      padding: 25px;
+      box-sizing: border-box;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #ff6f61 #f0e6f6;
+      scroll-behavior: smooth; /* ✅ smooth manual scrolling */
+    }
+
+    /* Scrollbar style */
+    .letter::-webkit-scrollbar { width: 6px; }
+    .letter::-webkit-scrollbar-thumb { background-color: #ff6f61; border-radius: 10px; }
+    .letter::-webkit-scrollbar-track { background-color: #f0e6f6; }
+
+    .words {
+      text-align: center;
+      color: #333;
+    }
+
+    .words.line1 {
+      font-weight: bold;
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+      transition: transform 0.4s ease, z-index 0.6s;
+      z-index: 1;
+    }
+
+    .close .flap {
+      transform: rotateX(0deg);
+      transition: transform 0.4s 0.6s ease, z-index 1s;
+      z-index: 5;
+    }
+
+    .close .letter {
+      transform: translateY(0px);
+      transition: transform 0.4s ease, z-index 1s;
+      z-index: 1;
+    }
+
+    .open .letter {
+      transform: translateY(-150px);
+      transition: transform 0.4s 0.6s ease, z-index 0.6s;
+      z-index: 2;
+    }
+
+    .pigs {
+      position: absolute;
+      top: 100px;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .pig {
+      position: absolute;
+      bottom: 0;
+      font-size: 2rem;
+      opacity: 0;
+    }
+
+    .pig.a1 { left: 20%; animation: floatPig 5s ease-in-out infinite; animation-delay: 0s; }
+    .pig.a2 { left: 40%; animation: floatPig 6s ease-in-out infinite; animation-delay: 1s; }
+    .pig.a3 { left: 60%; animation: floatPig 5s ease-in-out infinite; animation-delay: 2s; }
+    .pig.a4 { left: 80%; animation: floatPig 7s ease-in-out infinite; animation-delay: 1.5s; }
+    .pig.a5 { left: 10%; animation: floatPig 6s ease-in-out infinite; animation-delay: 2.5s; }
+
+    @keyframes floatPig {
+      0% { opacity: 0; transform: translateY(0) scale(1); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-180px) scale(1.3); }
+    }
+
+    .reset {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .reset button {
+      font-weight: 800;
+      background-color: transparent;
+      border: solid 2px #d9534f;
+      border-radius: 4px;
+      color: #d9534f;
+      font-size: 14px;
+      text-transform: uppercase;
+      margin: 5px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reset button:hover {
+      background-color: #d9534f;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="envlope-wrapper">
+    <div id="envelope" class="close">
+      <div class="front flap"></div>
+      <div class="front pocket"></div>
+      <div class="letter">
+        <div class="words line1">To: My Wiggy Piggy na always maoy 🥰</div>
+        <div class="words line2">
+          Happy Halloween and Monthsary babi  ❤️<br><br>
+          lagi lang ako andito para sayo babi ko hatid sundo kita san man magpunta wahahahaha nakanta.<br><br>
+          galingan pa natin lagi sa buhay okay number one supporter moko sa lahat ng bagay .<br><br>
+          i love you everyday every hour and every segundo hehe and ikaw ang pinaka the best baboy ever.<br><br>
+          thank you babi ko sa lahat mwauh and sorry babi kung napipikon kita lagi.<br><br>
+          more bonding and more gabbuhan with you my babi dibale pag natapos lahat babi e mag dagat tayo okay mwauh one 
+          more year and andyan nako sa bahay niyo baboy ko hehe kadie i love you la la maturogin  💌<br><br>
+          ...........................<br><br>
+          ...............................<br><br>
+          
+        </div>
+      </div>
+
+      <!-- Floating pig emojis -->
+      <div class="pigs">
+        <div class="pig a1">🐷</div>
+        <div class="pig a2">🐽</div>
+        <div class="pig a3">🐷</div>
+        <div class="pig a4">🐷</div>
+        <div class="pig a5">🐽</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reset">
+    <button id="open">Open 💌</button>
+    <button id="reset">Close 💔</button>
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="yourmusic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const openBtn = document.getElementById('open');
+    const resetBtn = document.getElementById('reset');
+    const music = document.getElementById('bgMusic');
+    const letter = document.querySelector('.letter');
+
+    openBtn.addEventListener('click', function() {
+      envelope.classList.remove('close');
+      envelope.classList.add('open');
+      music.play();
+      letter.scrollTo({ top: 0, behavior: 'smooth' }); // reset to top
+    });
+
+    resetBtn.addEventListener('click', function() {
+      envelope.classList.remove('open');
+      envelope.classList.add('close');
+      music.pause();
+      music.currentTime = 0;
+      letter.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
